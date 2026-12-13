@@ -81,6 +81,10 @@
             },
             {
                 "enabled": true,
+                "id": "hotspot"
+            },
+            {
+                "enabled": true,
                 "id": "bluetooth"
             },
             {

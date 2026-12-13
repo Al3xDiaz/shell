@@ -196,6 +196,13 @@ Check with `sudo iptables -S DOCKER-USER`.
     (`modules/nexus/pages/network/HotspotPage.qml`, registered as sub-page index 7 of the
     Network `StackPage` in `PageCompRegistry.qml`) to change the network name and password
     from the UI. Saving while the hotspot is on restarts it once.
+    -   **Bar quick toggle**: `modules/bar/components/status/HotspotStatus.qml`, registered as
+        the `hotspot` entry in `StatusIcons.qml` (next to Bluetooth). Left click turns the
+        hotspot on, right click turns it off; the glyph is `wifi_tethering` (primary colour)
+        when on and `wifi_tethering_off` when off. **It only shows if `hotspot` is in
+        `bar.statusIcons` of `shell.json`** (already in `fork-config/shell.json`, right after
+        `network`). Hovering it opens the network popout. A full shell reload is needed
+        after adding it (`qs -c caelestia kill && caelestia shell -d`).
     -   **Requires the external `hotspot` script — this feature does nothing without it.** All
         the QML does is call `~/.local/bin/hotspot` (`on`, `off`, `status`, `info`,
         `configure`); the actual NetworkManager work lives in that script, which is **not**

@@ -128,6 +128,16 @@ StyledRect {
                     }
                 }
                 DelegateChoice {
+                    roleValue: "hotspot"
+                    delegate: EntryWrapper {
+                        name: "network" // Hover opens the network popout (it has the hotspot toggle)
+
+                        HotspotStatus {
+                            colour: root.colour
+                        }
+                    }
+                }
+                DelegateChoice {
                     roleValue: "bluetooth"
                     delegate: EntryWrapper {
                         BluetoothStatus {
