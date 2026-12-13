@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# Keeps Caelestia's idle inhibitor enabled while Steam is running.
+# Only disables it if this script was the one that enabled it.
+
+enabled_by_us=0
+
+cleanup() {
+    if [[ $enabled_by_us -eq 1 ]]; then
+        caelestia shell idleInhibitor disable
+    fi
+}
+trap 'cleanup; exit 0' INT TERM
+
+while true; do
+    if pgrep -x steam >/dev/null; then
+        if [[ $enabled_by_us -eq 0 ]] && [[ "$(caelestia shell idleInhibitor isEnabled 2>/dev/null)" == "false" ]]; then
+            caelestia shell idleInhibitor enable && enabled_by_us=1
+        fi
+    elif [[ $enabled_by_us -eq 1 ]]; then
+        caelestia shell idleInhibitor disable
+        enabled_by_us=0
+    fi
+    sleep 10
+done
